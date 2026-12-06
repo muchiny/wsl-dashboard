@@ -48,6 +48,17 @@ export const config: WebdriverIO.Config = {
     return new Promise<void>((resolve) => setTimeout(resolve, 2000));
   },
 
+  // The session can be created before the app's first page has loaded:
+  // wait for it, so the first test does not read an empty document.
+  async before(_capabilities, _specs, browser) {
+    await browser.waitUntil(
+      async () =>
+        (await browser.getUrl()) !== "about:blank" &&
+        (await browser.execute(() => document.readyState)) === "complete",
+      { timeout: 30_000, timeoutMsg: "the app page did not finish loading" },
+    );
+  },
+
   afterSession() {
     if (tauriDriver) {
       tauriDriver.kill();
