@@ -12,10 +12,9 @@ pub fn decode_wsl_output(bytes: &[u8]) -> Result<String, DomainError> {
         let total_pairs = bytes.len() / 2;
 
         if has_bom || (total_pairs > 0 && null_at_odd * 2 > total_pairs) {
-            let u16s: Vec<u16> = bytes
-                .chunks_exact(2)
-                .map(|chunk| u16::from_le_bytes([chunk[0], chunk[1]]))
-                .collect();
+            // The length is even (checked above), so the remainder is empty.
+            let (pairs, _) = bytes.as_chunks::<2>();
+            let u16s: Vec<u16> = pairs.iter().map(|pair| u16::from_le_bytes(*pair)).collect();
             if let Ok(s) = String::from_utf16(&u16s) {
                 let s = s.strip_prefix('\u{FEFF}').unwrap_or(&s);
                 return Ok(s.to_string());
