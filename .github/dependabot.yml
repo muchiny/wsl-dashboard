@@ -1,0 +1,59 @@
+version: 2
+
+# Every entry waits 7 days after a release before proposing it (cooldown);
+# security updates are not delayed. Minor and patch bumps come as one PR per
+# entry, majors stay separate.
+#
+# The tauri crates and the @tauri-apps/* npm packages are released together
+# and the Tauri CLI rejects mismatched major/minor versions: review and merge
+# the `tauri` group PRs of the npm and cargo entries together. Each `tauri`
+# group is listed first so a dependency lands there, not in the catch-all.
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    cooldown:
+      default-days: 7
+    groups:
+      tauri:
+        patterns: ["@tauri-apps/*"]
+      npm-minor-patch:
+        update-types: ["minor", "patch"]
+
+  - package-ecosystem: cargo
+    directory: /src-tauri
+    schedule:
+      interval: weekly
+      day: monday
+    cooldown:
+      default-days: 7
+    groups:
+      tauri:
+        patterns: ["tauri*"]
+      cargo-minor-patch:
+        update-types: ["minor", "patch"]
+
+  # The fuzz crate is its own workspace with its own Cargo.lock.
+  - package-ecosystem: cargo
+    directory: /src-tauri/fuzz
+    schedule:
+      interval: weekly
+      day: monday
+    cooldown:
+      default-days: 7
+    groups:
+      fuzz-minor-patch:
+        update-types: ["minor", "patch"]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    cooldown:
+      default-days: 7
+    groups:
+      github-actions:
+        patterns: ["*"]
