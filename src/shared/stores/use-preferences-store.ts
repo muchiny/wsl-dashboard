@@ -3,12 +3,7 @@ import { persist } from "zustand/middleware";
 import type { AlertThreshold } from "@/shared/types/monitoring";
 
 export type SortKey =
-  | "name-asc"
-  | "name-desc"
-  | "status-running"
-  | "status-stopped"
-  | "vhdx-size"
-  | "default-first";
+  "name-asc" | "name-desc" | "status-running" | "status-stopped" | "vhdx-size" | "default-first";
 
 export type ViewMode = "grid" | "list";
 
