@@ -12,7 +12,7 @@ export default defineConfig({
     exclude: ["e2e/**", "e2e-wdio/**", "node_modules/**"],
     coverage: {
       provider: "v8",
-      reporter: ["text", "text-summary"],
+      reporter: ["text", "text-summary", "lcov"],
       include: ["src/**/*.{ts,tsx}"],
       exclude: [
         "src/test/**",
