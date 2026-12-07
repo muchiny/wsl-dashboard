@@ -47,7 +47,7 @@ tracing = "0.1"
 tracing-subscriber = { version = "0.3", features = ["fmt", "ansi", "env-filter", "registry"] }
 
 # Platform utilities
-dirs = "6"
+dirs = "7"
 
 # Terminal PTY
 portable-pty = "0.9"
