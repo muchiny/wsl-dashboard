@@ -60,7 +60,7 @@ default = []
 devtools = ["dep:tauri-plugin-devtools"]
 
 [target.'cfg(windows)'.dependencies]
-winreg = "0.55"
+winreg = "0.56"
 
 [dev-dependencies]
 mockall = "0.14"
