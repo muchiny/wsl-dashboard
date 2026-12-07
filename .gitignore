@@ -62,3 +62,8 @@ src/routeTree.gen.ts
 # cargo-mutants output
 mutants.out/
 mutants.out.old/
+
+# SonarQube
+.scannerwork/
+cobertura.xml
+clippy-report.json
