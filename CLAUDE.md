@@ -127,7 +127,7 @@ Backend emits these events to frontend: `system-metrics`, `alert-triggered`, `te
 - **App**: 1.0.9 | **Tauri**: 2.10.1 | **React**: 19 | **TypeScript**: 5.9 | **Vite**: 7
 - **Tailwind**: 4 (via @tailwindcss/vite plugin, no tailwind.config.js) | **Zod**: 4
 - **TanStack Query**: 5 | **TanStack Router**: 1 | **Zustand**: 5 | **Recharts**: 3 | **xterm**: 6
-- **Node**: ≥18 (CI uses 22) | **sqlx**: 0.8 | **mockall**: 0.14 | **proptest**: 1
+- **Node**: ≥22.22.2 (CI uses 22; required by jsdom 31) | **sqlx**: 0.8 | **mockall**: 0.15 | **proptest**: 1
 
 ## Testing Configuration
 
