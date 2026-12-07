@@ -2,12 +2,13 @@ version: 2
 
 # Every entry waits 7 days after a release before proposing it (cooldown);
 # security updates are not delayed. Minor and patch bumps come as one PR per
-# entry, majors stay separate.
+# entry, majors stay separate (except coupled families grouped explicitly).
 #
 # The tauri crates and the @tauri-apps/* npm packages are released together
 # and the Tauri CLI rejects mismatched major/minor versions: review and merge
-# the `tauri` group PRs of the npm and cargo entries together. Each `tauri`
-# group is listed first so a dependency lands there, not in the catch-all.
+# the `tauri` group PRs of the npm and cargo entries together. Coupled JS
+# ecosystems (`vitest`, `webdriverio`) are also grouped so peer dependencies
+# upgrade in lockstep, and excluded from the catch-all minor/patch groups.
 updates:
   - package-ecosystem: npm
     directory: /
@@ -18,9 +19,30 @@ updates:
       default-days: 7
     groups:
       tauri:
-        patterns: ["@tauri-apps/*"]
+        patterns:
+          - "@tauri-apps/*"
+      vitest:
+        patterns:
+          - "vitest"
+          - "@vitest/*"
+          - "@testing-library/jest-dom"
+      webdriverio:
+        patterns:
+          - "@wdio/*"
+          - "webdriverio"
       npm-minor-patch:
-        update-types: ["minor", "patch"]
+        patterns:
+          - "*"
+        exclude-patterns:
+          - "@tauri-apps/*"
+          - "vitest"
+          - "@vitest/*"
+          - "@testing-library/jest-dom"
+          - "@wdio/*"
+          - "webdriverio"
+        update-types:
+          - "minor"
+          - "patch"
 
   - package-ecosystem: cargo
     directory: /src-tauri
@@ -31,9 +53,16 @@ updates:
       default-days: 7
     groups:
       tauri:
-        patterns: ["tauri*"]
+        patterns:
+          - "tauri*"
       cargo-minor-patch:
-        update-types: ["minor", "patch"]
+        patterns:
+          - "*"
+        exclude-patterns:
+          - "tauri*"
+        update-types:
+          - "minor"
+          - "patch"
 
   # The fuzz crate is its own workspace with its own Cargo.lock.
   - package-ecosystem: cargo
@@ -45,7 +74,9 @@ updates:
       default-days: 7
     groups:
       fuzz-minor-patch:
-        update-types: ["minor", "patch"]
+        update-types:
+          - "minor"
+          - "patch"
 
   - package-ecosystem: github-actions
     directory: /
@@ -56,4 +87,8 @@ updates:
       default-days: 7
     groups:
       github-actions:
-        patterns: ["*"]
+        patterns:
+          - "*"
+        update-types:
+          - "minor"
+          - "patch"
