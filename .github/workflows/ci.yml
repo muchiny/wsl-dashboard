@@ -150,6 +150,18 @@ jobs:
       - name: Build Tauri app (debug)
         run: npx tauri build --debug
 
+      # msedgedriver gives WebView2 its DevTools port through the
+      # WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS variable. On this runner
+      # (WebView2 158) those arguments never reach the browser process, so no
+      # session can be created ("DevToolsActivePort file doesn't exist"). The
+      # machine policy below is still applied and opens the port for this app.
+      - name: Let WebView2 open its DevTools port for the app under test
+        shell: pwsh
+        run: |
+          $key = 'HKLM:\SOFTWARE\Policies\Microsoft\Edge\WebView2\AdditionalBrowserArguments'
+          New-Item $key -Force | Out-Null
+          New-ItemProperty $key -Name 'wsl-nexus.exe' -Value '--remote-debugging-port=0' -PropertyType String -Force | Out-Null
+
       - name: Run WebdriverIO tests
         run: npm run e2e:wdio
 
