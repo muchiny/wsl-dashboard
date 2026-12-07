@@ -47,7 +47,7 @@ tracing = "0.1"
 tracing-subscriber = { version = "0.3", features = ["fmt", "ansi", "env-filter", "registry"] }
 
 # Platform utilities
-dirs = "6"
+dirs = "7"
 
 # Terminal PTY
 portable-pty = "0.9"
@@ -60,10 +60,10 @@ default = []
 devtools = ["dep:tauri-plugin-devtools"]
 
 [target.'cfg(windows)'.dependencies]
-winreg = "0.55"
+winreg = "0.56"
 
 [dev-dependencies]
-mockall = "0.14"
+mockall = "0.15"
 tokio-test = "0.4"
 proptest = "1"
 
